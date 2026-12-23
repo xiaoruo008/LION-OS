@@ -14,4 +14,4 @@ Tracked-file rules check selected key formats, signed links, paths, file types a
 
 ## Rights
 
-Apache-2.0 is the proposed first-party license. It supports permissive reuse with express patent terms and notice obligations. Confirm copyright assignments, patent authority, trademarks and art rights before a public release. See [third-party review](THIRD_PARTY.md). Declared metadata is not a full source or binary rights audit. No approved sponsors, customer cases or revenue metrics are included.
+Apache-2.0 applies to original contributions. It supports permissive reuse with express patent terms and notice obligations. No independent legal opinion on assignments, patent authority or trademarks is included. See [third-party review](THIRD_PARTY.md). Declared metadata is not a full source or binary rights audit. No approved sponsors, customer cases or revenue metrics are included.

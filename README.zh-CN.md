@@ -1,12 +1,18 @@
 ![LION OS](media/banner.png)
 
+<p align="center">
+  <a href="https://xiaoruo008.github.io/LION-OS/zh.html"><b>产品导览</b></a> · <a href="QUICKSTART.md">快速开始</a> · <a href="ARCHITECTURE.md">架构</a> · <a href="https://github.com/xiaoruo008/LION-OS/discussions">社区讨论</a> · <a href="SPONSORS.md">赞助合作</a>
+</p>
+
 # LION OS
 
 **面向跨境电商的开源 AI 员工系统。** · [English](README.md)
 
 一个人，一支 AI 电商团队。
 
-[30 秒演示](media/demo-30.mp4) · [60 秒完整流程](media/demo-60.mp4) · [实际结果](media/result.png)
+> **Windows 源码预览** · 中文界面 · 本地商品草稿 · Apache-2.0
+
+[30 秒演示](https://xiaoruo008.github.io/LION-OS/media/demo-30.mp4) · [60 秒完整流程](https://xiaoruo008.github.io/LION-OS/media/demo-60.mp4) · [实际结果](media/result.png)
 
 ![真实窗口节选](media/workflow.gif)
 
@@ -20,9 +26,11 @@
 
 ## 快速启动
 
-Windows x64，Node 22.23.x，Python 3.12。在仓库根目录激活虚拟环境后运行以下命令。
+Windows x64，Node 22.23.x，Python 3.12。准备 Git 并激活 Python 虚拟环境后执行。
 
 ```powershell
+git clone https://github.com/xiaoruo008/LION-OS.git
+cd LION-OS
 python -m pip install -r requirements.txt
 npm ci
 npm run build
@@ -48,9 +56,13 @@ npm start
 
 ## 智能体分工
 
+<img align="right" src="media/agents.gif" width="140" alt="智能体分工概念动图">
+
 客户端核对范围，Worker 读取文件。配置完整时，Pi 可提供工具结果，Hermes 可给出复核意见。操作者决定是否采用。
 
 [智能体](AGENTS.md) · [桌面操作](COMPUTER_USE.md) · [扩展](PLUGIN_DEVELOPMENT.md)
+
+<br clear="right">
 
 ## 模型与硬件
 
@@ -74,4 +86,4 @@ npm start
 
 ## 许可证
 
-[Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [依赖清单](THIRD_PARTY.md). 私有审阅稿，公开权利待确认。
+[Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [依赖清单](THIRD_PARTY.md). 查看[实测范围](AUDIT.md)与[社区指南](COMMUNITY.md)。

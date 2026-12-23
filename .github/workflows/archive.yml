@@ -1,4 +1,4 @@
-name: Private source archive
+name: Source archive for review
 on: workflow_dispatch
 permissions:
   contents: read

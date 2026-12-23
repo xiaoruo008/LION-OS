@@ -10,6 +10,6 @@
 - [ ] Review untested adapters, legacy assumptions, archive and every change since the last review.
 - [ ] Approve Actions runner costs before invoking jobs. Configure private security reports.
 - [ ] Confirm final CEO publication decision for this precise revision.
-- [ ] After approval only, enable Pages from docs, Discussions and a reviewed release. Enable funding only for a verified recipient.
+- [ ] After approval only, build docs/build.py and enable Pages from the isolated gh-pages branch, Discussions and a reviewed release. Enable funding only for a verified recipient.
 
-The private archive workflow has read-only repository access. No workflow changes visibility, pushes a tag or publishes a site. For the next release, compare frozen manifests outside this repository, port selected changes via review, repeat independent verification and retain the previous archive for rollback.
+The private archive workflow has read-only repository access. Run docs/build.py with Python and Markdown 3.11.4 in an isolated checkout. Inspect the sibling public-site directory before updating gh-pages. No workflow changes visibility, pushes a tag or publishes a site. For the next release, compare frozen manifests outside this repository, port selected changes via review, repeat independent verification and retain the previous archive for rollback.
