@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model Providers · LION OS</title><meta name="description" content="Local catalog workflows for cross-border commerce. Inspect the Windows source preview, bilingual drafts and architecture."><meta property="og:image" content="https://xiaoruo008.github.io/LION-OS/media/social.png"><link rel="icon" href="media/logo.png"><link rel="stylesheet" href="theme.css"><script src="site.js" defer></script></head>
+<body><header><a class="brand" href="index.html"><img alt="" src="media/logo.png">LION OS</a><nav><a href="QUICKSTART.html">Docs</a><a href="zh.html">中文</a><a href="https://github.com/xiaoruo008/LION-OS">GitHub ↗</a></nav></header><main class="wrap"><div class="layout"><aside><details open><summary>Browse guides</summary><input type="search" placeholder="Filter guides…" aria-label="Filter guides"><small>Start here</small><a href="QUICKSTART.html" data-search="quickstart">Quickstart</a><a href="INSTALLATION.html" data-search="installation">Installation</a><a href="WORKFLOWS.html" data-search="workflows">Workflows</a><a href="TROUBLESHOOTING.html" data-search="troubleshooting">Troubleshooting</a><small>Inside LION</small><a href="ARCHITECTURE.html" data-search="architecture">Architecture</a><a href="AGENTS.html" data-search="agents">Agents</a><a href="MEMORY.html" data-search="memory">Memory</a><a href="VISION.html" data-search="vision">Vision</a><a aria-current="page" href="MODEL_PROVIDERS.html" data-search="model providers">Model Providers</a><a href="COMPUTER_USE.html" data-search="computer use">Computer Use</a><a href="PLUGIN_DEVELOPMENT.html" data-search="plugin development">Plugin Development</a><small>Community</small><a href="ROADMAP.html" data-search="roadmap">Roadmap</a><a href="CONTRIBUTING.html" data-search="contributing">Contributing</a><a href="COMMUNITY.html" data-search="community">Community</a><a href="SPONSORS.html" data-search="sponsors">Sponsors</a><a href="SECURITY.html" data-search="security">Security</a><a href="CHANGELOG.html" data-search="changelog">Changelog</a><small>Release</small><a href="AUDIT.html" data-search="audit">Audit</a><a href="THIRD_PARTY.html" data-search="third party">Third Party</a><a href="RELEASE.html" data-search="release">Release</a><a href="RESEARCH.html" data-search="research">Research</a></details></aside><article><span class="tag">LION OS / 09 &nbsp; · &nbsp; <a href="https://github.com/xiaoruo008/LION-OS/blob/main/MODEL_PROVIDERS.md">Source ↗</a></span><h1>Model integration boundaries</h1>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Source</th>
+<th>Preview state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catalog</td>
+<td>catalog_batch.py</td>
+<td>CPU and Pillow verified</td>
+</tr>
+<tr>
+<td>Local vision</td>
+<td>model-router-service.ts, worker.py</td>
+<td>Bring a compatible engine, projection and licensed weights. Unknown until probed</td>
+</tr>
+<tr>
+<td>Director and tools</td>
+<td>hermes-adapter-service.ts, catalog-tools.mjs</td>
+<td>Separate runtime setup required</td>
+</tr>
+<tr>
+<td>Image and video</td>
+<td>longxiabot-video.ts, comfyui.ts</td>
+<td>Adapter code only. No paid validation</td>
+</tr>
+</tbody>
+</table>
+<p>The shipped source launcher requests offline mode and filters inherited provider variables. Offline mode does not sandbox the network. Keep credentials out of the checkout. For an integration test, use a separate profile and a local mock transport first. Check host, model, accepted media fields, quote, budget and explicit consent before any external submission. No prices in source are live quotes. Recover an uncertain submission by task ID. Never resend it blindly.</p><a class="next" href="COMPUTER_USE.html">Next · Computer Use →</a></article></div></main><footer><span>LION OS · Windows preview</span><a href="SECURITY.html">Security</a><a href="https://github.com/xiaoruo008/LION-OS/blob/main/LICENSE">Apache-2.0</a><a href="https://github.com/xiaoruo008/LION-OS/discussions">Community ↗</a></footer></body></html>
