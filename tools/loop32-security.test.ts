@@ -157,7 +157,7 @@ test('customer-level ACL: same-workspace member cannot see unauthorized customer
   const ownerPrincipal = authorize(security, ownerSession.token, 21);
 
   const editor = security.createMember(ownerPrincipal, {
-    displayName: '编辑乙', password: 'fixture-'.repeat(4), role: 'EDITOR',
+    displayName: '编辑乙', password: 'another-' + 'strong-password', role: 'EDITOR',
     workspaceId: owner.workspaceId,
   });
   const editorSession = security.login(editor.userId, 'another-strong-password', 22);
@@ -265,4 +265,5 @@ function authorize(security: SecurityService, token: string, webContentsId: numb
 
 // Keep sqlite import referenced for Node runtime compatibility checks.
 void DatabaseSync;
+
 
