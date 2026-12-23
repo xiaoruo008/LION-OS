@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-electron/
+.env*
+*.db*
+*.pem
+*.key
+*.pfx
+__pycache__/
+*.log
+.local/
+*.tsbuildinfo
+.venv/

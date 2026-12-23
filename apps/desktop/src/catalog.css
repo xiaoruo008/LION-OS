@@ -1,0 +1,48 @@
+.catalog-run {
+  margin:12px 0 24px;padding:20px clamp(16px,3vw,30px);border:1px solid #9bcafa29;
+  background:radial-gradient(65% 70% at 50% 40%,#18345073,transparent),#11192396;
+  border-radius:22px;color:#e2edf8;font-variant-numeric:tabular-nums;
+}
+.catalog-run *{box-sizing:border-box}
+.catalog-head,.catalog-head>div:last-child,.catalog-count,.catalog-edit>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.catalog-head,.catalog-count{justify-content:space-between}
+.catalog-run h3{font-size:20px;line-height:1.35;margin:4px 0 0;letter-spacing:.02em}
+.catalog-run small,.catalog-count,.catalog-run summary{display:block;color:#a5b9cc;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.catalog-count{display:flex;margin-top:12px}
+.catalog-run p{font-size:14px;color:#beccdc;margin:9px 0 0}
+.catalog-run progress{display:block;appearance:none;width:100%;height:4px;border:0;background:#283747;border-radius:9px;margin:8px 0 12px;overflow:hidden}
+.catalog-run progress::-webkit-progress-bar{background:#263749}
+.catalog-run progress::-webkit-progress-value{background:linear-gradient(90deg,#79c5ff,#77e0c7);transition:width .25s}
+.catalog-run button{font:inherit;font-size:14px;border-radius:12px;padding:9px 14px;background:#233446}
+.catalog-run button:hover{background:#2c455d}.catalog-run .catalog-open{background:#cae9ff;color:#0a2336;font-weight:600}.catalog-run .catalog-open:hover{background:#f4faff}
+.catalog-run .motion-choice{background:transparent;color:#aec6da}
+.catalog-run details{margin-top:12px}.catalog-run summary{display:list-item;cursor:pointer;width:fit-content}
+.catalog-run :focus-visible{outline:2px solid #98ddff;outline-offset:3px}
+.catalog-run button:disabled{opacity:.5}
+.crew{display:flex;justify-content:center;position:relative;margin:8px auto 4px;isolation:isolate}
+.crew-role,.crew-result{display:flex;align-items:center;justify-content:center;line-height:1.45;font-size:15px}
+.crew-role{width:min(33.33%,182px);animation:dispatch .62s cubic-bezier(.18,.8,.25,1) both}
+.crew-role.unavailable,.catalog-run [role=alert],.attention .crew-result small{color:#ffbe9c}
+.crew .orb{width:clamp(62px,6.4vw,86px);height:auto;aspect-ratio:1;margin:0;filter:none;flex:none}
+.crew-result strong{font-size:17px;font-weight:550}.crew.collected .crew-role{display:none}
+.crew.collected.reveal .crew-role{display:flex;animation:collect .42s cubic-bezier(.45,0,.45,1) both;pointer-events:none}
+.crew.collected.reveal .crew-result{position:absolute;inset:0;animation:reveal-work .42s .27s ease-out both}
+@keyframes dispatch{0%{opacity:0;transform:translateX(calc(var(--offset) * 100%)) scale(.46)}35%{opacity:1}100%{transform:none}}
+@keyframes collect{to{opacity:0;transform:translateX(calc(var(--offset) * 100%)) scale(.45)}}
+@keyframes reveal-work{from{opacity:0;transform:translateY(3px) scale(.94)}to{opacity:1;transform:none}}
+.catalog-edit{display:grid;gap:12px;margin:18px 0;padding-top:16px;border-top:1px solid #8fb3d024}
+.catalog-edit label{font-size:13px;line-height:1.8;color:#a5b9cc;min-width:0}
+.catalog-edit input,.catalog-edit select{display:block;min-width:0;width:100%;color:#e2edf8;background:#151f2c;border:1px solid #8fb3d03d;border-radius:10px;padding:8px 12px;font-size:15px}
+@media(max-width:800px){.crew-role{flex-direction:column;text-align:center}}
+.catalog-run.quiet .crew{margin-top:18px}.quiet .crew-role,.quiet .crew-result{animation:none!important}.quiet .crew.collected .crew-role{display:none}.quiet .crew.collected .crew-result{position:static}
+@media(prefers-reduced-motion:reduce){.catalog-run .crew-role,.catalog-run .crew-result{animation:none!important}.catalog-run .crew.collected .crew-role{display:none}.catalog-run .crew.collected .crew-result{position:static}.catalog-run progress::-webkit-progress-value{transition:none}}
+
+
+.catalog-edit {grid-template-columns:1fr 1fr;align-items:end;gap:8px 14px;padding-top:10px;margin:10px 0}
+.catalog-edit label:first-child{grid-column:1/-1}
+.catalog-edit>div{justify-content:flex-end}
+.catalog-run:has(.catalog-edit) .crew,.catalog-run:has(.catalog-edit) .catalog-count,.catalog-run:has(.catalog-edit)>p:not([role]){display:none}
+.catalog-run:has(.catalog-edit) .catalog-head button:first-child{display:none}
+.catalog-run .catalog-edit small{line-height:1.45}
+@media(max-width:650px){.catalog-edit{grid-template-columns:1fr}}
+@media(max-height:750px){.catalog-run{margin:6px 0 10px;padding:14px 20px}.catalog-run .crew{margin:0 auto}.catalog-run .catalog-edit{gap:6px}.catalog-run h3{font-size:18px}}

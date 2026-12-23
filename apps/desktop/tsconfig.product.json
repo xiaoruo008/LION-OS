@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "../..",
+    "types": ["node"],
+    "lib": ["ES2023", "DOM"]
+  },
+  "include": [
+    "electron/product-source.ts",
+    "electron/electron-api.ts",
+    "electron/ffmpeg-adapter.ts",
+    "electron/creative-dna.ts",
+    "electron/timeline-otio.ts",
+    "electron/desktop-apps.ts",
+    "electron/creative-engine.ts",
+    "electron/secrets.ts",
+    "electron/credential-probe.ts",
+    "electron/llm-providers.ts"
+  ]
+}

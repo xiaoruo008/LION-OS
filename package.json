@@ -1,0 +1,24 @@
+{
+  "name": "lion-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LION OS — Commerce AI Execution OS (Electron + React + Python worker)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @lion-os/desktop",
+    "start": "npm run start -w @lion-os/desktop",
+    "test": "node --experimental-strip-types --test tools/annotation-geometry.test.ts tools/idempotency-guard.test.ts tools/task-events.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}

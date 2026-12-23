@@ -1,0 +1,31 @@
+.voiceCut{margin:10px auto;padding:16px 22px;border:1px solid #304255;background:#111b25;border-radius:21px;color:#deedfa;font-size:14px;line-height:1.6}
+.voiceCut header,.voiceCut .orbit,.voiceCut .still{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.voiceCut .orbit{justify-content:center;padding:25px 0;flex-wrap:wrap}
+.voiceCut .orbit button{animation:fork .48s ease-out both;background:transparent}
+.voiceCut .orbit button:nth-child(2) canvas{filter:hue-rotate(60deg)}
+.voiceCut .orbit button:nth-child(3) canvas{filter:hue-rotate(130deg)}
+.voiceCut .orbit button:nth-child(4) canvas{filter:hue-rotate(220deg)}
+.voiceCut .orbit button:nth-child(5) canvas{filter:hue-rotate(300deg)}
+@keyframes fork{from{transform:translateY(-17px) scale(.45);opacity:.1}}
+.voiceCut progress{width:100%;height:6px;accent-color:#8bd8f7}
+.voiceCut button,.lionWake button{border-radius:12px;padding:7px 13px;background:#203344;color:#e6f2fb;margin:3px;border:1px solid #30465c}
+.voiceCut button:hover,.voiceCut button[aria-pressed=true],.lionWake button:hover{background:#30536c}
+.voiceCut button:disabled{opacity:.42}
+.voiceCut p{margin:6px 0;color:#c2d2df}
+.voiceCut small{color:#a1d6f4}
+.voiceCut .take{display:grid;grid-template-columns:minmax(230px,38%) minmax(0,1fr);gap:20px;margin-top:10px}
+.voiceCut .take video{width:100%;display:block;background:#03070d;max-height:46vh;border-radius:12px;margin-bottom:8px}
+.voiceCut .lines{overflow:auto;max-height:20vh}
+.voiceCut .lines button{display:flex;gap:10px;width:97%;text-align:left;background:#172432}
+.voiceCut .lines small{min-width:68px}
+.voiceCut input,.lionWake select{color:#eff7ff;background:#0c141e;border:1px solid #487091;padding:8px;border-radius:10px}
+.voiceCut input{width:78%;margin-left:8px}
+.voiceCut .shine{position:relative;outline:2px solid #85ddff;border-radius:12px}
+.voiceCut .shine b{position:absolute;right:4%;top:5%;color:#0b2034;background:#85ddff;padding:6px 15px;border-radius:12px;z-index:1;animation:fork .4s ease-out}
+.voiceCut .take>div:nth-child(2) b{background:#e3b6ff}
+.voiceCut .take>div:nth-child(2)>div+div b{background:#91ebc5}
+.lionWake{position:fixed;z-index:101;right:24px;top:74px;max-width:410px;padding:18px;background:#121f2e;border-radius:18px;border:1px solid #41607c;color:#d7eafa;font-size:14px;box-shadow:0 16px 52px #0007}
+.lionWake p{line-height:1.6;margin:8px 0}
+.lionFocus{outline:3px solid #89d7ff!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.voiceCut *{animation:none!important}}
+

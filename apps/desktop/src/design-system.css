@@ -1,0 +1,256 @@
+/* LOOP33 统一 Design System · IMPERFECTION Business OS
+ * 单一真源：所有页面共享这里定义的 token 与组件类，禁止各页自造视觉语言。
+ * 主题方向由 UI_DESIGN_DECISION.md 决定；切换方向只需改 --ds-accent 一组值。
+ * 加载顺序：styles.css 之后，token 覆盖生效。
+ */
+:root {
+  /* 主题与颜色（方向 A：成熟、克制、清晰层级；品牌色可一行切换） */
+  --ds-bg: #0e131b;
+  --ds-bg-elev: #161e2a;
+  --ds-bg-sunken: #0b1017;
+  --ds-line: #28344a;
+  --ds-line-soft: #1e2837;
+  --ds-text: #e7eef8;
+  --ds-text-dim: #93a3bb;
+  --ds-text-faint: #6b7b93;
+  --ds-accent: #5b8def;
+  --ds-accent-soft: rgba(91, 141, 239, 0.14);
+  --ds-on-accent: #ffffff;
+  --ds-ok: #46b978;
+  --ds-ok-soft: rgba(70, 185, 120, 0.12);
+  --ds-warn: #e0a33a;
+  --ds-warn-soft: rgba(224, 163, 58, 0.12);
+  --ds-fail: #ff6b6b;
+  --ds-fail-soft: rgba(255, 107, 107, 0.12);
+  --ds-neutral-soft: rgba(147, 163, 187, 0.10);
+
+  /* 字体与字号 */
+  --ds-font: -apple-system, "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --ds-font-numeric: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --ds-fs-xs: 11px;
+  --ds-fs-sm: 12px;
+  --ds-fs-md: 13px;
+  --ds-fs-lg: 16px;
+  --ds-fs-xl: 20px;
+  --ds-fs-2xl: 26px;
+  --ds-fw-regular: 400;
+  --ds-fw-medium: 550;
+  --ds-fw-bold: 700;
+
+  /* 间距 / 网格 */
+  --ds-sp-1: 4px;
+  --ds-sp-2: 8px;
+  --ds-sp-3: 12px;
+  --ds-sp-4: 16px;
+  --ds-sp-5: 24px;
+  --ds-sp-6: 32px;
+  --ds-grid: 8px;
+  --ds-content-max: 1180px;
+
+  /* 圆角 / 阴影 / 边框 */
+  --ds-radius: 8px;
+  --ds-radius-sm: 5px;
+  --ds-radius-pill: 999px;
+  --ds-shadow-1: 0 2px 8px rgba(0, 0, 0, 0.18);
+  --ds-shadow-2: 0 10px 28px rgba(0, 0, 0, 0.28);
+  --ds-border: 1px solid var(--ds-line);
+  --ds-border-soft: 1px solid var(--ds-line-soft);
+
+  /* 动效：克制、可关闭；不用于伪造进度 */
+  --ds-motion: 160ms;
+  --ds-ease: cubic-bezier(0.2, 0, 0.2, 1);
+
+  /* 覆盖旧 token，让 18 个历史页面自动继承同一套视觉 */
+  --bg: var(--ds-bg);
+  --bg-elev: var(--ds-bg-elev);
+  --bg-elev2: var(--ds-bg-sunken);
+  --line: var(--ds-line);
+  --line-soft: var(--ds-line-soft);
+  --text: var(--ds-text);
+  --text-dim: var(--ds-text-dim);
+  --text-faint: var(--ds-text-faint);
+  --accent: var(--ds-accent);
+  --accent-soft: var(--ds-accent-soft);
+  --ok: var(--ds-ok);
+  --warn: var(--ds-warn);
+  --fail: var(--ds-fail);
+  --radius: var(--ds-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ds-motion: 0ms; }
+  *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }
+}
+
+/* ---------- 布局基元 ---------- */
+.ds-page { max-width: var(--ds-content-max); }
+.ds-section { margin-bottom: var(--ds-sp-5); }
+.ds-section-title { font-size: var(--ds-fs-lg); font-weight: var(--ds-fw-medium); margin: 0 0 var(--ds-sp-3); }
+.ds-row { display: flex; align-items: center; gap: var(--ds-sp-2); flex-wrap: wrap; }
+.ds-grid { display: grid; gap: var(--ds-sp-3); }
+.ds-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ds-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ds-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .ds-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .ds-grid-2, .ds-grid-3, .ds-grid-4 { grid-template-columns: 1fr; } }
+
+/* ---------- 卡片 / KPI ---------- */
+.ds-card {
+  background: var(--ds-bg-elev); border: var(--ds-border); border-radius: var(--ds-radius);
+  padding: var(--ds-sp-4); box-shadow: var(--ds-shadow-1);
+  transition: border-color var(--ds-motion) var(--ds-ease);
+}
+.ds-card:hover { border-color: var(--ds-accent); }
+.ds-card h3 { font-size: var(--ds-fs-md); font-weight: var(--ds-fw-medium); margin: 0 0 var(--ds-sp-3); }
+.ds-kpi-label { font-size: var(--ds-fs-xs); color: var(--ds-text-dim); }
+.ds-kpi-value { font-size: var(--ds-fs-2xl); font-weight: var(--ds-fw-medium);
+  font-variant-numeric: tabular-nums; margin: var(--ds-sp-1) 0; line-height: 1.2; }
+.ds-kpi-note { font-size: var(--ds-fs-xs); color: var(--ds-text-faint); line-height: 1.5; }
+
+/* ---------- 按钮 ---------- */
+.ds-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-sp-1);
+  background: var(--ds-accent); color: var(--ds-on-accent); border: 1px solid transparent;
+  border-radius: var(--ds-radius-sm); padding: 7px 14px; font-size: var(--ds-fs-sm);
+  font-weight: var(--ds-fw-medium); cursor: pointer;
+  transition: filter var(--ds-motion) var(--ds-ease), transform var(--ds-motion) var(--ds-ease);
+}
+.ds-btn:hover { filter: brightness(1.12); }
+.ds-btn:active { transform: translateY(1px); }
+.ds-btn:disabled { opacity: 0.45; cursor: not-allowed; filter: none; transform: none; }
+.ds-btn.ghost { background: transparent; color: var(--ds-text); border-color: var(--ds-line); }
+.ds-btn.ghost:hover { border-color: var(--ds-accent); color: var(--ds-accent); filter: none; }
+.ds-btn.sm { padding: 4px 9px; font-size: var(--ds-fs-xs); }
+
+/* ---------- 表格 ---------- */
+.ds-table { width: 100%; border-collapse: collapse; font-size: var(--ds-fs-sm); }
+.ds-table th, .ds-table td { text-align: left; padding: 8px 10px; border-bottom: var(--ds-border-soft); }
+.ds-table th { color: var(--ds-text-dim); font-weight: var(--ds-fw-medium); font-size: var(--ds-fs-xs); }
+.ds-table tbody tr:hover { background: var(--ds-neutral-soft); }
+.ds-table td.num { font-family: var(--ds-font-numeric); font-variant-numeric: tabular-nums; }
+
+/* ---------- 表单 ---------- */
+.ds-input, .ds-select, .ds-textarea {
+  background: var(--ds-bg-sunken); color: var(--ds-text); border: var(--ds-border);
+  border-radius: var(--ds-radius-sm); padding: 7px 10px; font-size: var(--ds-fs-sm);
+  font-family: var(--ds-font); outline: none;
+}
+.ds-input:focus, .ds-select:focus, .ds-textarea:focus { border-color: var(--ds-accent); }
+.ds-input::placeholder { color: var(--ds-text-faint); }
+.ds-label { font-size: var(--ds-fs-xs); color: var(--ds-text-dim); display: block; margin-bottom: var(--ds-sp-1); }
+
+/* ---------- 状态 / 徽标 / 反馈 ---------- */
+.ds-badge { display: inline-flex; align-items: center; gap: 4px; font-size: var(--ds-fs-xs);
+  padding: 2px 8px; border-radius: var(--ds-radius-pill); border: var(--ds-border-soft); color: var(--ds-text-dim); }
+.ds-badge.ok { color: var(--ds-ok); background: var(--ds-ok-soft); border-color: transparent; }
+.ds-badge.warn { color: var(--ds-warn); background: var(--ds-warn-soft); border-color: transparent; }
+.ds-badge.fail { color: var(--ds-fail); background: var(--ds-fail-soft); border-color: transparent; }
+.ds-badge.info { color: var(--ds-accent); background: var(--ds-accent-soft); border-color: transparent; }
+.ds-note { font-size: var(--ds-fs-xs); color: var(--ds-text-dim); line-height: 1.6; }
+
+.ds-empty { border: var(--ds-border-soft); border-radius: var(--ds-radius); padding: var(--ds-sp-5);
+  text-align: center; color: var(--ds-text-dim); font-size: var(--ds-fs-sm); background: var(--ds-bg-sunken); }
+.ds-empty strong { display: block; color: var(--ds-text); font-weight: var(--ds-fw-medium); margin-bottom: var(--ds-sp-1); }
+.ds-loading { display: inline-flex; align-items: center; gap: var(--ds-sp-2);
+  color: var(--ds-text-dim); font-size: var(--ds-fs-sm); }
+.ds-loading::before { content: ''; width: 12px; height: 12px; border: 2px solid var(--ds-line);
+  border-top-color: var(--ds-accent); border-radius: 50%; animation: ds-spin 900ms linear infinite; }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+.ds-alert { border-radius: var(--ds-radius-sm); padding: 9px 12px; font-size: var(--ds-fs-sm);
+  border-left: 3px solid var(--ds-accent); background: var(--ds-accent-soft); }
+.ds-alert.ok { border-left-color: var(--ds-ok); background: var(--ds-ok-soft); }
+.ds-alert.fail { border-left-color: var(--ds-fail); background: var(--ds-fail-soft); }
+.ds-alert.warn { border-left-color: var(--ds-warn); background: var(--ds-warn-soft); }
+
+/* ---------- 全局客户上下文条 ---------- */
+.ds-ctx { display: flex; align-items: center; gap: var(--ds-sp-3); flex-wrap: wrap;
+  background: var(--ds-bg-sunken); border: var(--ds-border-soft); border-radius: var(--ds-radius-sm);
+  padding: 7px 12px; font-size: var(--ds-fs-xs); color: var(--ds-text-dim); margin-bottom: var(--ds-sp-4); }
+.ds-ctx b { color: var(--ds-text); font-weight: var(--ds-fw-medium); }
+.ds-ctx .sep { color: var(--ds-line); }
+.ds-ctx .ctx-switch { margin-left: auto; }
+
+/* ---------- 标签页 ---------- */
+.ds-tabs { display: flex; gap: var(--ds-sp-1); border-bottom: var(--ds-border); margin-bottom: var(--ds-sp-4); }
+.ds-tab { background: transparent; border: 0; border-bottom: 2px solid transparent;
+  color: var(--ds-text-dim); padding: 8px 14px; font-size: var(--ds-fs-sm); cursor: pointer; }
+.ds-tab.on { color: var(--ds-accent); border-bottom-color: var(--ds-accent); }
+
+/* ---------- 高级模式：诊断信息默认不出现在普通业务页 ---------- */
+.ds-advanced { display: none; }
+body.ds-show-advanced .ds-advanced { display: initial; }
+.ds-diag { font-family: var(--ds-font-numeric); font-size: var(--ds-fs-xs); color: var(--ds-text-faint); }
+
+/* ---------- LOOP-IMPERFECTION-01 P2：客户主区导航 + 二级任务栏 ---------- */
+/* 客户默认只见 5 个业务主区；技术页折叠进高级模式，不占用主导航。 */
+.rail-primary { display: flex; align-items: center; gap: var(--ds-sp-2); width: 100%;
+  padding: 9px 10px; margin-bottom: 2px; border: 0; border-radius: var(--ds-radius-sm);
+  background: transparent; color: var(--ds-text-dim); font-size: var(--ds-fs-md);
+  font-weight: var(--ds-fw-medium); cursor: pointer; text-align: left;
+  transition: background var(--ds-motion) var(--ds-ease), color var(--ds-motion) var(--ds-ease); }
+.rail-primary:hover { background: var(--ds-neutral-soft); color: var(--ds-text); }
+.rail-primary.active { background: var(--ds-accent-soft); color: #cfe3ff; }
+.rail-primary .num { font-family: var(--ds-font-numeric); font-size: var(--ds-fs-xs);
+  color: var(--ds-text-faint); min-width: 18px; }
+.rail-primary.active .num { color: var(--ds-accent); }
+.rail-advanced { margin-top: var(--ds-sp-4); padding-top: var(--ds-sp-3);
+  border-top: 1px solid var(--ds-line-soft); }
+.rail-advanced .rail-item { display: block; width: 100%; padding: 6px 10px; border: 0;
+  border-radius: var(--ds-radius-sm); background: transparent; color: var(--ds-text-faint);
+  font-size: var(--ds-fs-sm); cursor: pointer; text-align: left; }
+.rail-advanced .rail-item:hover { color: var(--ds-text); }
+.rail-advanced .rail-item.active { color: var(--ds-accent); background: var(--ds-accent-soft); }
+
+/* 二级任务栏：当前主区下的业务语言子任务，横向排列，克制动效。 */
+.taskbar { display: flex; align-items: center; gap: 2px; padding: 0 16px;
+  border-bottom: 1px solid var(--ds-line-soft); background: var(--ds-bg-sunken);
+  overflow-x: auto; animation: taskbar-in var(--ds-motion) var(--ds-ease) both; }
+.taskbar-item { position: relative; flex: 0 0 auto; padding: 10px 14px; border: 0;
+  background: transparent; color: var(--ds-text-dim); font-size: var(--ds-fs-sm);
+  cursor: pointer; white-space: nowrap; transition: color var(--ds-motion) var(--ds-ease); }
+.taskbar-item:hover { color: var(--ds-text); }
+.taskbar-item.active { color: var(--ds-accent); font-weight: var(--ds-fw-medium); }
+.taskbar-item.active::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 0;
+  height: 2px; border-radius: 2px; background: var(--ds-accent); }
+@keyframes taskbar-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- 空占位治理：不允许假功能以可点击按钮形式出现 ---------- */
+.ds-disabled-note { font-size: var(--ds-fs-xs); color: var(--ds-text-faint); font-style: italic; }
+
+/* ---------- 既有组件统一（不重写结构，仅收敛视觉） ---------- */
+.card { background: var(--ds-bg-elev); border: var(--ds-border); border-radius: var(--ds-radius); }
+.btn.primary { background: var(--ds-accent); color: var(--ds-on-accent); }
+.topbar { gap: var(--ds-sp-2); }
+.rail-group-label { font-size: var(--ds-fs-xs); letter-spacing: 0.08em; }
+.note { color: var(--ds-text-dim); }
+
+/* ---------- 狮子长回复：默认折叠，避免撑破单一会话面板 ---------- */
+.lion-expand { margin-left: var(--ds-sp-2); padding: 0; background: transparent; border: 0;
+  color: var(--ds-accent); font-size: var(--ds-fs-xs); cursor: pointer; }
+.lion-expand:hover { text-decoration: underline; }
+.lion-line-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- LOOP-IMPERFECTION-01 · P3/P4/P6 客户业务页 ---------- */
+.page-stack { display: flex; flex-direction: column; gap: var(--ds-sp-3, 16px); }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
+.slot-card { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 12px;
+  background: var(--ds-bg-elev); border: var(--ds-border); border-radius: var(--ds-radius, 8px);
+  color: var(--ds-text); cursor: pointer; transition: border-color var(--ds-motion) var(--ds-ease), transform var(--ds-motion) var(--ds-ease); }
+.slot-card:hover { transform: translateY(-2px); border-color: var(--ds-accent); }
+.slot-card.active { border-color: var(--ds-accent); box-shadow: 0 0 0 1px var(--ds-accent); }
+.slot-head { display: flex; align-items: baseline; gap: 6px; }
+.slot-num { font-family: var(--ds-font-numeric); font-size: var(--ds-fs-xs); color: var(--ds-accent); }
+.slot-card .muted { font-size: var(--ds-fs-xs); }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.detail-grid h4, .card h4 { margin: 8px 0 4px; font-size: var(--ds-fs-sm); }
+.retake-list, .task-list, .flow-steps { margin: 8px 0; padding-left: 20px; }
+.retake-list li, .task-list li, .flow-steps li { margin: 6px 0; line-height: 1.5; }
+.flow-steps li.active { color: var(--ds-accent); font-weight: var(--ds-fw-medium); }
+.folder-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.folder-chip { padding: 4px 8px; border-radius: 4px; background: var(--ds-bg-sunken, rgba(127,127,127,.1));
+  font-size: var(--ds-fs-xs); font-family: var(--ds-font-numeric); }
+.delivery-result { margin-top: 12px; padding: 10px; border-left: 3px solid var(--ds-accent); }
+.warn-text { color: var(--ds-warn, #d97706); font-size: var(--ds-fs-sm); }
+.checkline { display: inline-flex; align-items: center; gap: 6px; font-size: var(--ds-fs-sm); }
+.ds-textarea { width: 100%; padding: 8px; border: var(--ds-border); border-radius: var(--ds-radius, 6px);
+  background: var(--ds-bg-sunken, rgba(127,127,127,.06)); color: var(--ds-text); font: inherit; resize: vertical; }

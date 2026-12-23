@@ -1,0 +1,1 @@
+export const allowedStudy=(...args:unknown[])=>false, studyControl=(...args:unknown[])=>false;export async function illustratedStudy(...args:unknown[]):Promise<never>{throw Error('Private illustration unavailable')}

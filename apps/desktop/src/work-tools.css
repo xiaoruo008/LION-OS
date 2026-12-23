@@ -1,0 +1,25 @@
+.worktools{width:min(620px,92vw);border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(165deg,#1b2633,#11161e 55%);color:#e6f2ff;box-shadow:0 36px 110px #0009;padding:22px 24px;max-height:90dvh;overflow:auto;line-height:1.6;-webkit-app-region:no-drag}
+.worktools::backdrop{background:#02060cb3;backdrop-filter:blur(6px)}
+.worktools h2{font-size:20px;font-weight:550;letter-spacing:.035em}
+.worktools small,.worktools p,.worktools label,.wtstatus{color:#b3c4d6;font-size:13px}
+.worktools p{margin:10px 0;overflow-wrap:anywhere;white-space:pre-line}
+.wtrow,.wtpages{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wtrow .wtclose,.wtstatus button{margin-left:auto}
+.wtclose{font-size:20px;height:33px;width:33px}
+.wtpages{margin:16px 0 20px;padding:4px;background:#0003;border-radius:14px;gap:4px}
+.wtpages button{flex:1}
+.wtbox{background:#a0c5eb08;border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin:12px 0}
+.wtbox .wtrow small{margin-left:auto;color:#aadeff}
+.wtbody{min-height:225px}
+.worktools label{display:block;margin:12px 0}
+.worktools input:not([type=checkbox]){display:block;background:#080e1677;border:1px solid #ffffff24;border-radius:10px;width:100%;padding:10px 12px;color:#edf6ff;margin-top:4px;font-size:14px}
+.worktools input[type=checkbox]{width:auto;vertical-align:middle;margin-right:8px}
+.worktools summary{cursor:pointer;font-size:14px;color:var(--blue)}
+.worktools .wtprimary{color:#0a2438;background:#abdafa}
+.worktools .wtprimary:hover:not(:disabled){background:#c6e8ff;color:#0c283e}
+.wtstatus{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.wtstatus span{flex:1;overflow-wrap:anywhere;color:var(--blue)}
+@media(max-width:1050px){main header .tools{gap:2px}main header .tools button{padding:8px}main header .logo{font-size:15px}}
+@media(max-width:850px){main header .balance{display:none}}
+
+.worktools[open]{display:flex;flex-direction:column;overflow:hidden}.worktools>.wtbody{min-height:0;overflow-y:auto;scrollbar-gutter:stable}.worktools>.wtrow,.worktools>.wtpages{flex-shrink:0}
