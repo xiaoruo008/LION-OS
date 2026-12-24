@@ -90,10 +90,11 @@ npm start
 
 ## Clone 里包含什么
 
-仓库包含源码、测试、文档和已验证的本地图片整理流程。它不包含便携运行时、模型权重、Electron、Python、FFmpeg、Whisper、ComfyUI、CUDA、Hermes 或 Pi。可用 `distribution/install-windows.ps1` 下载已经核验的 Qwen 与 llama.cpp 组件。把它当作完整本地部署前，请先阅读 `DISTRIBUTION_AUDIT.md`。
+仓库包含 LION 源码、测试、文档、`third_party/hermes-agent` 下的 Hermes Agent 源码，以及已验证的本地图片整理流程。它不包含便携二进制、模型权重、Electron、Python、FFmpeg、Whisper、ComfyUI 或 CUDA 整包。可用 `distribution/install-windows.ps1` 下载已经核验的 Qwen 与 llama.cpp 组件。把它当作完整本地部署前，请先阅读 `DISTRIBUTION_AUDIT.md` 与 `OPEN_SOURCE_RUNTIME_INVENTORY.md`。
 
 > **建设开放的电商 AI 员工系统。** 为推动商品跨越语言和市场的人，提供本地优先的 AI 团队。
 
 我们正在建设一个全球贡献者社区。未来的影响力来自真实用户、真实 Pull Request 和真实复现，而不是未经核验的数字。[查看合作邀请](SPONSORS.md)。
 
 [能力审计](CAPABILITY_AUDIT.zh-CN.md) 说明 VLM、模型路由、记忆和媒体链路，并列出已经验证的边界。
+

@@ -2,3 +2,5 @@ LION OS — community source preview
 Original LION OS contributions are licensed under the Apache License, Version 2.0.
 No trademark or endorsement rights are granted. Integration names identify compatibility only.
 No third-party runtimes, model weights, font files or customer files are included. Dependencies retain their licenses. See THIRD_PARTY.md.
+
+Hermes Agent source in third_party/hermes-agent is Copyright (c) 2025 Nous Research and is redistributed under its included MIT License. The upstream fork notice applies. No upstream OAuth client credentials are included.

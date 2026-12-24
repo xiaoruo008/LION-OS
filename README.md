@@ -90,10 +90,11 @@ Propose a supervised pilot, integration or training. No hosted service or SLA is
 
 ## What a clone contains
 
-The clone contains source, tests, documentation and the verified local catalog workflow. It does not contain the portable runtime, model weights, Electron, Python, FFmpeg, Whisper, ComfyUI, CUDA, Hermes or Pi bundles. Use `distribution/install-windows.ps1` for the verified Qwen and llama.cpp downloads. Read `DISTRIBUTION_AUDIT.md` before treating this as a full deployment.
+The clone contains the LION source, tests, documentation, the Hermes Agent source under `third_party/hermes-agent`, and the verified local catalog workflow. It does not contain portable binaries, model weights, Electron, Python, FFmpeg, Whisper, ComfyUI or CUDA bundles. Use `distribution/install-windows.ps1` for the verified Qwen and llama.cpp downloads. Read `DISTRIBUTION_AUDIT.md` and `OPEN_SOURCE_RUNTIME_INVENTORY.md` before treating this as a full deployment.
 
 > **Build the open commerce workforce.** A local-first AI team for the people who move products across borders.
 
 We are building toward a global contributor community. The numbers will come from real users, real pull requests and real reproductions. [Read the partnership invitation](SPONSORS.md).
 
 [Capability audit](CAPABILITY_AUDIT.md) explains the VLM, model routing, memory and media paths with verified boundaries.
+
