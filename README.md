@@ -87,3 +87,7 @@ Propose a supervised pilot, integration or training. No hosted service or SLA is
 ## License
 
 [Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [Third-party review](THIRD_PARTY.md). See [release evidence](AUDIT.md) and [community guidelines](COMMUNITY.md).
+
+## What a clone contains
+
+The clone contains source, tests, documentation and the verified local catalog workflow. It does not contain the portable runtime, model weights, Electron, Python, FFmpeg, Whisper, ComfyUI, CUDA, Hermes or Pi bundles. Use `distribution/install-windows.ps1` for the verified Qwen and llama.cpp downloads. Read `DISTRIBUTION_AUDIT.md` before treating this as a full deployment.

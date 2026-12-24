@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "platform": "windows-x64",
+  "purpose": "The source repository stays small. The installer downloads optional local runtime components after the operator accepts each upstream license.",
+  "models": [
+    {
+      "id": "qwen2.5-1.5b-instruct-q4km",
+      "path": "runtime/local-stack/models/llm/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf?download=true",
+      "license": "Apache-2.0",
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "bytes": 1117320736
+    },
+    {
+      "id": "qwen3-vl-2b-q4km",
+      "path": "runtime/local-stack/models/vlm/Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+      "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/main/Qwen3VL-2B-Instruct-Q4_K_M.gguf?download=true",
+      "license": "Apache-2.0",
+      "sha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae",
+      "bytes": 1107409952
+    },
+    {
+      "id": "qwen3-vl-2b-mmproj-q8",
+      "path": "runtime/local-stack/models/vlm/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+      "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/main/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf?download=true",
+      "license": "Apache-2.0",
+      "sha256": "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82",
+      "bytes": 445053216
+    }
+  ],
+  "runtime": {
+    "llamaCppVulkan": {
+      "version": "b13638",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-win-vulkan-x64.zip",
+      "license": "MIT",
+      "sha256": null,
+      "note": "The installer resolves and verifies the GitHub release asset digest before extraction."
+    }
+  },
+  "excluded": [
+    "provider API keys",
+    "customer databases and media",
+    "private order grants",
+    "commercial reference videos",
+    "CTranslate2 Whisper weights until their redistribution terms and exact artifact are confirmed",
+    "ComfyUI and CUDA bundles until their upstream notices are packaged"
+  ]
+}

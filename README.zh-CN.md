@@ -87,3 +87,7 @@ npm start
 ## 许可证
 
 [Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [依赖清单](THIRD_PARTY.md). 查看[实测范围](AUDIT.md)与[社区指南](COMMUNITY.md)。
+
+## Clone 里包含什么
+
+仓库包含源码、测试、文档和已验证的本地图片整理流程。它不包含便携运行时、模型权重、Electron、Python、FFmpeg、Whisper、ComfyUI、CUDA、Hermes 或 Pi。可用 `distribution/install-windows.ps1` 下载已经核验的 Qwen 与 llama.cpp 组件。把它当作完整本地部署前，请先阅读 `DISTRIBUTION_AUDIT.md`。
