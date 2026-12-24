@@ -40,13 +40,13 @@ export interface RegisteredModel {
  * actual invocation and Gateway remains the admission boundary. */
 export function localVerifiedModelCatalog(): readonly RegisteredModel[] {
   return [{
-    modelId: 'vlm-qwen2.5-vl-3b-q4km',
-    name: 'Qwen2.5-VL-3B-Instruct',
+    modelId: 'qwen3-vl-2b-instruct',
+    name: 'Qwen3-VL-2B-Instruct' ,
     category: 'vlm',
     runtime: 'llama-mtmd-cli / LOCAL_MODEL_STACK Worker',
-    localPath: './LOCAL_MODEL_STACK/models/vlm/Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf',
+    localPath: 'runtime/local-stack/models/vlm/Qwen3VL-2B-Instruct-Q4_K_M.gguf',
     supportedTasks: ['image_understanding', 'qa'],
-    requiredVramGb: 3,
+    requiredVramGb: 2,
     requiredRamGb: 4,
     estimatedLoadTimeMs: 1000,
     currentStatus: 'UNKNOWN',
@@ -596,4 +596,5 @@ export function planBusinessTask(input:{goal:string;items:number;cpu:number;free
   fallback:premium?'stop on unverified offer':'preserve checkpoint',reason:catalog?'文件、摘要和图片检查交给本机批次处理。缺少分类依据时保留待核对项。':'保留商品约束，生成前核对授权与单次上限。'
  }
 }
+
 
