@@ -95,3 +95,5 @@ The clone contains source, tests, documentation and the verified local catalog w
 > **Build the open commerce workforce.** A local-first AI team for the people who move products across borders.
 
 We are building toward a global contributor community. The numbers will come from real users, real pull requests and real reproductions. [Read the partnership invitation](SPONSORS.md).
+
+[Capability audit](CAPABILITY_AUDIT.md) explains the VLM, model routing, memory and media paths with verified boundaries.
