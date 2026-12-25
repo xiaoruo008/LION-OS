@@ -1,0 +1,26 @@
+{
+  "items": [
+    { "store": "east", "order": "A-27", "sellerSku": "001", "variantId": "001",  "ordered": 5, "expectedDelta": -1, "expectedPhoto": "tall" },
+    { "store": "east", "order": "A-27", "sellerSku": "1",   "variantId": "1",    "ordered": 3, "expectedDelta":  1, "expectedPhoto": "short" },
+    { "store": "east", "order": "A-28", "sellerSku": "CUP", "variantId": "red",  "ordered": 2, "expectedDelta": -1, "expectedPhoto": "ruby" },
+    { "store": "east", "order": "A-28", "sellerSku": "CUP", "variantId": "blue", "ordered": 1, "expectedDelta":  1, "expectedPhoto": "sky" },
+    { "store": "west", "order": "A-27", "sellerSku": "001", "variantId": "001",  "ordered": 2, "expectedDelta":  0, "expectedPhoto": "striped" }
+  ],
+  "warehouse": [
+    { "store": "east", "order": "A-27", "variantId": "001",  "lineId": "L1", "units": 2 },
+    { "store": "east", "order": "A-27", "variantId": "1",    "lineId": "L2", "units": 4 },
+    { "store": "east", "order": "A-27", "variantId": "001",  "lineId": "L3", "units": 2 },
+    { "store": "east", "order": "A-28", "variantId": "red",  "lineId": "L1", "units": 1 },
+    { "store": "east", "order": "A-28", "variantId": "blue", "lineId": "L2", "units": 2 },
+    { "store": "west", "order": "A-27", "variantId": "001",  "lineId": "L1", "units": 2 },
+    { "store": "west", "order": "A-27", "variantId": "001",  "lineId": "L1", "units": 2 }
+  ],
+  "expectedReplays": [{ "store": "west", "order": "A-27", "lineId": "L1" }],
+  "photos": [
+    { "projectId": "west", "skuId": "001",  "assetId": "striped" },
+    { "projectId": "east", "skuId": "1",    "assetId": "short" },
+    { "projectId": "east", "skuId": "blue", "assetId": "sky" },
+    { "projectId": "east", "skuId": "001",  "assetId": "tall" },
+    { "projectId": "east", "skuId": "red",  "assetId": "ruby" }
+  ]
+}
