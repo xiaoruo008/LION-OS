@@ -45,6 +45,29 @@ test('migration v13 应用后 SCHEMA_VERSION=13，三张新表存在且旧数据
   }
 });
 
+test('seller_sku 始终按文本持久化，其他字段仍按值推断类型', (t) => {
+  const db = openWorksDb({ dbPath: ':memory:' });
+  t.after(() => db.close());
+  const repo = new ProductIntelligenceRepo(db);
+  for (const [attributeKey, attributeValue, expected] of [
+    ['seller_sku', '001', 'STRING'],
+    ['seller_sku', '1', 'STRING'],
+    ['seller_sku', 'false', 'STRING'],
+    [' Seller_SKU ', '0007', 'STRING'],
+    ['quantity', '1', 'NUMBER'],
+    ['available', 'false', 'BOOLEAN'],
+  ]) {
+    const variantId = `${attributeKey}-${attributeValue}`;
+    const fact = confirmCandidate({
+      ...LEAL, variantId, attributeKey, attributeValue, layer: 'INSTANCE',
+      sourceType: 'OWN_LISTING', sourceReference: 'fixture', extractionMethod: 'fixture', confidence: 1,
+    }, 'CONFIRM', { factId: variantId, approvedBy: 'fixture', now: NOW });
+    repo.upsertFact(fact);
+    const [stored] = repo.listFacts({ ...LEAL, variantId });
+    assert.deepEqual([stored.attributeValue, stored.dataType], [attributeValue, expected], variantId);
+  }
+});
+
 test('持久化 Product Fact + Defect + Contract，并按 scope 隔离', () => {
   const { db, path: p } = tempDb();
   try {

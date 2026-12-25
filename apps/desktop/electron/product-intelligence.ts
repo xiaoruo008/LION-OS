@@ -156,7 +156,7 @@ export function confirmCandidate(
     variantId: candidate.variantId,
     attributeKey: candidate.attributeKey,
     attributeValue: candidate.attributeValue,
-    dataType: inferDataType(candidate.attributeValue),
+    dataType: inferDataType(candidate.attributeKey, candidate.attributeValue),
     unit: null,
     scope: candidate.variantId ? 'VARIANT' : 'PRODUCT',
     status,
@@ -593,7 +593,9 @@ function clamp01(n: number): number {
   return Math.max(0, Math.min(1, n));
 }
 
-function inferDataType(v: string): ProductFact['dataType'] {
+function inferDataType(key: string, v: string): ProductFact['dataType'] {
+  // 卖家 SKU 是标识符，即使看起来像数字或布尔值也要保留原文。
+  if (key.trim().toLowerCase() === 'seller_sku') return 'STRING';
   if (/^(true|false)$/i.test(v)) return 'BOOLEAN';
   if (/^-?\d+(\.\d+)?$/.test(v)) return 'NUMBER';
   return 'STRING';
