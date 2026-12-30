@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Small dependency-free PNG comparator for the public fidelity QA fixture."""
+"""Small dependency-free full-frame PNG comparator for public QA.
+
+This utility deliberately reports only a full-frame RGBA meanAbsDiff. It is a
+broad render-corruption signal, not an independent brand or product-truth
+decision. Use ``loop32_brand_fidelity.py`` for product/logo/component ROIs.
+"""
 import json
 import struct
 import sys
