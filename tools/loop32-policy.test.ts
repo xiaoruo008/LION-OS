@@ -108,21 +108,25 @@ test('E2E: real PNG reference vs tampered output changes the QA verdict', () => 
   const tracePath = path.join(WORK_DIR, 'real-trace.png');
   const tamperedPath = path.join(WORK_DIR, 'tampered.png');
   const maker = `
-import sys
-from PIL import Image
+import struct, sys, zlib
 real_p, trace_p, bad_p = sys.argv[1:4]
 w = h = 64
-real = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-for y in range(16, 48):
-    for x in range(16, 48):
-        real.putpixel((x, y), (120, 60, 30, 255))
-real.save(real_p)
-real.save(trace_p)
-bad = real.copy()
-for y in range(16, 48):
-    for x in range(16, 48):
-        bad.putpixel((x, y), (255, 255, 255, 255))
-bad.save(bad_p)
+def png(path, changed):
+    rows = []
+    for y in range(h):
+        row = bytearray([0])
+        for x in range(w):
+            inside = 16 <= x < 48 and 16 <= y < 48
+            row.extend((255, 255, 255, 255) if changed and inside else ((120, 60, 30, 255) if inside else (0, 0, 0, 0)))
+        rows.append(bytes(row))
+    def chunk(kind, data):
+        return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data) & 0xffffffff)
+    raw = b''.join(rows)
+    payload = b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b'')
+    open(path, 'wb').write(payload)
+png(real_p, False)
+png(trace_p, False)
+png(bad_p, True)
 print('images-ok')
 `;
   const made = execFileSync(pythonExe(), ['-c', maker, realPath, tracePath, tamperedPath], {
