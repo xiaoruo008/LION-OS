@@ -19,7 +19,7 @@
     "@vitejs/plugin-react": "6.4.0",
     "electron": "45.8.2",
     "esbuild": "0.28.2",
-    "vite": "8.4.5"
+    "vite": "8.4.6"
   },
   "dependencies": {
     "react": "19.3.1",
