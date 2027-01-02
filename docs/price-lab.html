@@ -15,7 +15,7 @@ button+button{background:#254143;color:white}td,th{text-align:left;border-bottom
 <h1>Which cup costs ¥69?<br>哪只杯子卖 69 元？</h1>
 <p>Missing prices must stay blank. Zero is a real value. Try moving the cards or adding a second price.<br>
 缺价留空，零价保留。试试调换商品顺序，或在同一卡片填两个价格。</p>
-<label for="source">Synthetic HTML · 合成商品卡</label>
+<label for="source">Synthetic XHTML · 合成商品卡（属性值请加引号）</label>
 <textarea id="source" rows="7" maxlength="32768" spellcheck="false"></textarea>
 <button id="run">Check prices · 核价</button><button id="reset">Reset · 还原</button>
 <p id="message" role="status"></p>
@@ -26,19 +26,23 @@ button+button{background:#254143;color:white}td,th{text-align:left;border-bottom
 </main>
 <script>
 const sample = `<article data-sku="001 · 透明杯"></article>
-<article data-sku="002 · 深蓝杯"><span data-price>69</span></article>
-<article data-sku="003 · 赠品"><span data-price>0</span></article>`;
+<article data-sku="002 · 深蓝杯"><span data-price="">69</span></article>
+<article data-sku="003 · 赠品"><span data-price="">0</span></article>`;
 const source = document.querySelector('#source');
 function check() {
-  const template = document.createElement('template');
-  template.innerHTML = source.value;
-  const cards = [...template.content.querySelectorAll('article')].filter(c => !c.closest('[hidden]'));
+  // Parse off-document. Only text is ever copied into the output.
+  const input = source.value;
+  const doc = input.length <= 32768 && !/<[!?]/.test(input)
+    ? new DOMParser().parseFromString('<cards>' + input + '</cards>', 'application/xml')
+    : null;
+  const cards = !doc || doc.querySelector('parsererror') ? [] :
+    [...doc.querySelectorAll('article')].filter(c => !c.closest('[hidden]'));
   const body = document.querySelector('tbody');
   body.replaceChildren();
   const valid = cards.length > 0 && cards.length <= 100 && source.value.length <= 32768;
   document.querySelector('#message').textContent = valid ? cards.length + ' cards / 张商品卡' : 'Use 1–100 cards / 请检查卡片数量和长度';
   if (!valid) return;
-  const keys = cards.map(c => (c.dataset.sku || '').trim());
+  const keys = cards.map(c => (c.getAttribute('data-sku') || '').trim());
   cards.forEach((card, i) => {
     const prices = [...card.querySelectorAll('[data-price]')].filter(p =>
       p.closest('article') === card && !p.closest('[hidden]'));
