@@ -44,7 +44,10 @@ test('delivery-only Works lists final exports and links latest rejection',()=>{
  db.raw.exec("INSERT INTO workspace(workspace_id,name,created_at) VALUES('ws','A','2026'); INSERT INTO project(project_id,workspace_id,name,created_at,updated_at) VALUES('p','ws','A','2026','2026')");
  repo.insertAsset({assetId:'a',projectId:'p',skuId:null,kind:'video',role:'FINAL_DELIVERY',digest:'abc',relPath:'a.mp4',bytes:1,width:1,height:1,durationMs:1,createdAt:now} as never);
  repo.recordExport({assetId:'a',projectId:'p',channel:'test',digest:'abc',relPath:'a.mp4',timelineId:null,width:1,height:1,durationMs:1,codec:'h264',qaId:null,cleanExport:false});
- db.raw.exec("INSERT INTO human_decision(decision_id,project_id,stage,subject,decision,created_at) VALUES('d','p','asset_review','a','REJECT','2026')");
+ const pending=listReviews({db},{deliveryOnly:true,projectId:'p'}).items[0];
+ assert.ok(pending?.reviewVersion, '测试拒绝必须绑定当前版本');
+ db.raw.prepare("INSERT INTO human_decision(decision_id,project_id,stage,subject,decision,rationale,created_at) VALUES(?,?,?,?,?,?,?)")
+   .run('d','p','asset_review','a','REJECT',JSON.stringify({reviewVersion:pending.reviewVersion}),'2026');
  const entry=listReviews({db},{deliveryOnly:true,projectId:'p'}).items[0];
  assert.equal(entry?.reviewStatus,'REJECTED');assert.equal(entry?.identityBlocked,true);
  }finally{db.close()}
