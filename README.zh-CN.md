@@ -9,6 +9,8 @@
   <a href="README.md">English</a>
 </p>
 
+**[体验商品防串价](docs/price-lab.html)** · 下载原始 HTML，双击即可离线运行。透明杯缺价留空，深蓝杯保留 69 元，赠品保留 0 元。仅演示指定商品卡格式。
+
 # LION OS
 
 ## 面向 AI 员工的开源操作系统

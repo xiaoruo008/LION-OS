@@ -9,6 +9,8 @@
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
+**[Try the product price lab](docs/price-lab.html)** — download the raw HTML and open it locally. No setup. Check that the clear cup stays blank, the blue cup keeps 69 and the gift keeps 0. This standalone demo only reads the sample card format.
+
 # LION OS
 
 ## The open-source operating system for AI employees

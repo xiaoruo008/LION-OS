@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LION OS · Product price lab / 商品防串价实验</title>
+<style>
+*{box-sizing:border-box}body{margin:6vh auto;padding:0 5%;max-width:1060px;background:#0a1416;color:#ecf6f5;font:16px/1.6 system-ui}
+small,a{color:#7df4c7}h1{font-size:clamp(26px,4vw,46px);line-height:1.2}p{color:#aec8c7}
+textarea{width:100%;background:#111f22;color:#e5f6ff;border:1px solid #345451;border-radius:12px;padding:16px;font:14px/1.6 monospace}
+button{border:0;border-radius:8px;background:#80efc4;color:#102321;padding:12px 18px;margin:8px 6px 8px 0;font-weight:bold;cursor:pointer}
+button+button{background:#254143;color:white}td,th{text-align:left;border-bottom:1px solid #294440;padding:12px 4px;overflow-wrap:anywhere}table{table-layout:fixed;width:100%}td:last-child{color:#80efc4}
+</style>
+<main>
+<small>LION OS　/　COMMERCE LAB　01</small>
+<h1>Which cup costs ¥69?<br>哪只杯子卖 69 元？</h1>
+<p>Missing prices must stay blank. Zero is a real value. Try moving the cards or adding a second price.<br>
+缺价留空，零价保留。试试调换商品顺序，或在同一卡片填两个价格。</p>
+<label for="source">Synthetic markup · 合成商品卡（属性值请加引号）</label>
+<textarea id="source" rows="7" maxlength="32768" spellcheck="false"></textarea>
+<button id="run">Check prices · 核价</button><button id="reset">Reset · 还原</button>
+<p id="message" role="status"></p>
+<table><thead><tr><th>SKU</th><th>CNY / 元</th><th>Review / 复核</th></tr></thead><tbody></tbody></table>
+<p>Offline example only. Each article needs a unique data-sku and at most one visible, plain decimal data-price in CNY. No live scraping, account access, CSS evaluation or store writes. Use synthetic data only.<br>
+离线示例。仅支持示例结构和人民币明文金额，不识别样式表隐藏内容。不要粘贴私人数据。</p>
+<a href="https://github.com/xiaoruo008/LION-OS">LION OS on GitHub ↗</a>
+</main>
+<script>
+const sample = `<article data-sku="001 · 透明杯"></article>
+<article data-sku="002 · 深蓝杯"><span data-price="">69</span></article>
+<article data-sku="003 · 赠品"><span data-price="">0</span></article>`;
+const source = document.querySelector('#source');
+// Deliberately narrow teaching grammar. No HTML sink or live nodes.
+function parseCards(input) {
+  if (input.length > 32768) return [];
+  const stack = [], cards = [];
+  const token = /\s*(?:<article data-sku="([^"<>]+)">|<\/article>|<span data-price="">([^<>]*)<\/span>)/y;
+  input = input.trim();
+  while (token.lastIndex < input.length) {
+    const match = token.exec(input);
+    if (!match) return [];
+    if (match[1]) {
+      if (cards.length >= 100) return [];
+      const card = { sku: match[1].trim(), prices: [] };
+      cards.push(card);
+      stack.push(card);
+    } else if (!stack.length) return [];
+    else if (match[2] !== undefined) stack.at(-1).prices.push(match[2].trim());
+    else stack.pop();
+  }
+  return stack.length ? [] : cards;
+}
+function check() {
+  const cards = parseCards(source.value);
+  const body = document.querySelector('tbody');
+  body.replaceChildren();
+  const valid = cards.length > 0 && cards.length <= 100 && source.value.length <= 32768;
+  document.querySelector('#message').textContent = valid ? cards.length + ' cards / 张商品卡' : 'Check format (1–100 cards) / 请检查格式及数量';
+  if (!valid) return;
+  const keys = cards.map(c => (c.sku || '').trim());
+  cards.forEach((card, i) => {
+    const prices = card.prices;
+    const raw = prices[0] || '';
+    const row = body.insertRow();
+    const id = keys[i];
+    let reason = '';
+    if (!id || keys.indexOf(id) !== keys.lastIndexOf(id)) reason = 'Check SKU / 编号异常';
+    else if (!prices.length) reason = 'Missing / 缺价';
+    else if (prices.length !== 1 || !/^\d{1,10}(\.\d{1,2})?$/.test(raw))
+      reason = 'Review / 待核';
+    for (const value of [id, reason ? '' : raw, reason || 'OK'])
+      row.insertCell().textContent = value;
+  });
+}
+document.querySelector('#run').onclick = check;
+document.querySelector('#reset').onclick = () => { source.value = sample; check(); };
+document.querySelector('#reset').click();
+</script></html>

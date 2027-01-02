@@ -19,6 +19,7 @@ function importFixture(dbPath: string, csv = readFileSync(new URL('./fixtures/pr
       const fields = row.split(',');
       assert.equal(fields.length, 6);
       const [batch, rowId, tenantId, productId, variantId, sellerSku] = fields;
+      assert.ok(batch && rowId && tenantId && productId && variantId && sellerSku, 'all fixture columns must be present');
       const candidate = toCandidateFact({
         tenantId, productId, variantId, attributeKey: 'seller_sku', attributeValue: sellerSku,
         sourceType: 'OWN_LISTING', sourceReference: JSON.stringify([batch, rowId]),
@@ -47,6 +48,7 @@ function reloadIdentities(dbPath: string) {
       });
       assert.equal(saved.length, 1);
       const [fact] = saved;
+      assert.ok(fact, 'expected exactly one reopened SKU fact');
       assert.equal(fact.status, 'CONFIRMED');
       assert.equal(fact.attributeKey, 'seller_sku');
       assert.equal(fact.dataType, 'STRING');
