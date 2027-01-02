@@ -1,0 +1,4 @@
+importBatchId,sourceRowId,store,productId,variantId,sellerSku
+A-27,r01,east,p20,v-a,001
+A-27,r02,east,p10,v-b,1
+A-27,r03,west,p30,v-a,001

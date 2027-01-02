@@ -174,11 +174,11 @@ test('classification: 本地模型异常时确定性规则仍能分类并标记�
   assert.equal(parseLocalClassification({ taskKind: 'invalid', difficulty: 'LOW', privacy: 'PUBLIC' }), null);
 });
 
-test('catalog: 已验证 Qwen-VL 进入现有路由，商业状态仍由上层控制', () => {
+test('catalog: 当前登记的 Qwen3-VL 进入现有路由，商业状态仍由上层控制', () => {
   const catalog = localVerifiedModelCatalog();
   const decision = routeTask(catalog, 'product_understanding');
-  assert.equal(decision.selectedModelId, 'vlm-qwen2.5-vl-3b-q4km');
-  assert.equal(catalog[0]?.currentStatus, 'EXECUTABLE');
+  assert.equal(decision.selectedModelId, 'qwen3-vl-2b-instruct');
+  assert.equal(catalog[0]?.currentStatus, 'UNKNOWN');
   assert.equal(catalog[0]?.licenseStatus, 'LOCAL_RUNTIME_ONLY');
-  assert.ok(catalog[0]?.evidenceRef?.includes('phaseA-qwen-vl-oss-runtime-validation.json'));
+  assert.equal(catalog[0]?.evidenceRef, 'unverified');
 });
