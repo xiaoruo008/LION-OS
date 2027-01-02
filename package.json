@@ -15,10 +15,10 @@
   "scripts": {
     "build": "npm run build -w @lion-os/desktop",
     "start": "npm run start -w @lion-os/desktop",
-    "test": "node --experimental-strip-types --test tools/annotation-geometry.test.ts tools/idempotency-guard.test.ts tools/task-events.test.ts tools/product-identity.test.ts"
+    "test": "node --experimental-strip-types --test tools/annotation-geometry.test.ts tools/idempotency-guard.test.ts tools/task-events.test.ts tools/product-identity.test.ts tools/product-identity-import.test.ts"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "typescript": "^7.0.2"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   }
 }
