@@ -9,8 +9,7 @@ import { ProductIntelligenceRepo } from '../apps/desktop/electron/product-intell
 import { openWorksDb } from '../apps/desktop/electron/works-db.ts';
 
 // Only the unquoted synthetic fixture is supported. Production CSV parsing is unverified.
-function importFixture(dbPath: string) {
-  const csv = readFileSync(new URL('./fixtures/product-identity.csv', import.meta.url), 'utf8');
+function importFixture(dbPath: string, csv = readFileSync(new URL('./fixtures/product-identity.csv', import.meta.url), 'utf8')) {
   const [header, ...rows] = csv.trimEnd().split(/\r?\n/);
   assert.equal(header, 'importBatchId,sourceRowId,store,productId,variantId,sellerSku');
   const db = openWorksDb({ dbPath });
@@ -95,4 +94,33 @@ test('A-27 keeps each seller SKU and source row after restart, even without a ma
     ['east', 'p20', 'v-a', '001', ['A-27', 'r01'], []],
     striped,
   ]);
+});
+
+test('Adjacent long SKUs and delimiter collisions survive reversed import and SQLite reopen', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'lion-opaque-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const header = 'importBatchId,sourceRowId,store,productId,variantId,sellerSku';
+  // Synthetic values only. The last two store/variant pairs collapse under colon concatenation.
+  const rows = [
+    'B,r01,east,p01,v1,12345678901234567890',
+    'B,r02,east,p02,v2,12345678901234567891',
+    'B,r03,a:b,p03,c,001',
+    'B,r04,a,p04,b:c,001',
+  ];
+  for (const [index, order] of [rows, [...rows].reverse()].entries()) {
+    const path = join(dir, index + '.sqlite');
+    importFixture(path, [header, ...order].join('\n'));
+    const facts = reloadIdentities(path);
+    const photo = { projectId: 'a', skuId: 'b:c', assetId: 'remaining',
+      kind: 'IMAGE' as const, role: 'PRODUCT_REFERENCE' as const };
+    assert.deepEqual(facts.map(f => [
+      f.productId, f.attributeValue, JSON.parse(f.sourceReference),
+      boundPhoto(photo, f.tenantId, f.variantId ?? '', []) ? photo.assetId : null,
+    ]), [
+      ['p01', '12345678901234567890', ['B', 'r01'], null],
+      ['p02', '12345678901234567891', ['B', 'r02'], null],
+      ['p03', '001', ['B', 'r03'], null],
+      ['p04', '001', ['B', 'r04'], 'remaining'],
+    ]);
+  }
 });
