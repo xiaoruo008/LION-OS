@@ -1,6 +1,6 @@
 # Open-source runtime inventory
 
-This file is the release truth for the Windows package inspected at `C:\LION-MVP16\验收 16`. It separates LION-owned source from redistributable upstream artifacts and local-only material.
+This file is the release truth for the Windows package used in the historical acceptance review. It separates LION-owned source from redistributable upstream artifacts and local-only material. It deliberately omits machine-specific paths.
 
 ## Included in this repository
 
